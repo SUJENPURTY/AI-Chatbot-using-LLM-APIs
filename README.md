@@ -46,3 +46,31 @@ Never commit your real API key to GitHub.
 - `app.py` — Streamlit chatbot application
 - `requirements.txt` — Python dependencies
 - `.env.example` — example environment file
+
+## App Preview
+
+![AI Chatbot App Preview](app-preview.webp)
+
+## How It Works
+
+1. The user types a question or taps a suggestion chip.
+2. The app sends the full conversation history to the selected LLM API (Groq or OpenAI) using the OpenAI-compatible SDK.
+3. The model response streams back token by token and appears in real time.
+4. Chat history is kept in the session, so follow-up questions have context.
+5. Without an API key, Demo Mode shows clearly labelled mock responses for UI testing.
+
+## Architecture
+
+```
+User (browser / mobile)
+        |
+Streamlit App (app.py)
+        |
+OpenAI-compatible SDK
+        |
+Groq API (GPT-OSS 120B / 20B)  or  OpenAI API (GPT-4o-mini / GPT-4o)
+```
+
+## Deployment
+
+Deployed on Streamlit Community Cloud from this GitHub repository. The Groq API key is stored securely in Streamlit Cloud secrets, never in code.
