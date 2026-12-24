@@ -9,7 +9,7 @@ jawab **streaming** me aata hai (typewriter jaisa), aur bina API key ke
 ## Features
 
 - 💬 Chat UI (Streamlit `st.chat_message` + `st.chat_input`)
-- 🎛️ Model select — OpenAI `gpt-4o-mini` / `gpt-4o`, Groq `llama-3.3-70b` / `llama-3.1-8b`
+- 🎛️ Model select — OpenAI `gpt-4o-mini` / `gpt-4o`, Groq `openai/gpt-oss-120b` / `openai/gpt-oss-20b`
 - 🔑 API key sidebar me paste karo **ya** `.env` file me rakho (key kahin save nahi hoti)
 - ⚡ Streaming jawab
 - 🧠 Chat history — pura conversation model ko context me jata hai
@@ -55,3 +55,9 @@ Python · Streamlit · OpenAI SDK (Groq bhi isi SDK se, OpenAI-compatible API) �
 2. System prompt + puri history model ko bheji jati hai
 3. Model ka jawab chunk-by-chunk stream hota hai (`st.write_stream`)
 4. Galat key / network error aaye to saaf error message dikhta hai
+
+## Naya Proper App UI
+Premium dark theme, mobile-friendly compact layout, suggestion chips,
+chat download (.txt), friendly error messages (galat key / model / rate limit),
+Streamlit Cloud secrets support (`GROQ_API_KEY`).
+Live: https://ai-chatbot-using-llm-apis.streamlit.app/
