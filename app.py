@@ -2,7 +2,7 @@
 AI Chatbot using LLM APIs — by Sujen Purty
 Polished Streamlit chat app: premium dark UI, mobile friendly,
 model select (Groq GPT-OSS + OpenAI), streaming, history, download.
-Bina API key ke DEMO (mock) mode — clearly labelled.
+DEMO (mock) mode without an API key — clearly labelled.
 """
 import os
 import time
@@ -90,17 +90,17 @@ st.markdown(
 
 MODELS = {
     "Groq — GPT-OSS 120B (fast, free)": ("groq", "openai/gpt-oss-120b"),
-    "Groq — GPT-OSS 20B (sabse fast)": ("groq", "openai/gpt-oss-20b"),
-    "OpenAI — gpt-4o-mini (sasta)": ("openai", "gpt-4o-mini"),
+    "Groq — GPT-OSS 20B (fastest)": ("groq", "openai/gpt-oss-20b"),
+    "OpenAI — gpt-4o-mini (affordable)": ("openai", "gpt-4o-mini"),
     "OpenAI — gpt-4o (smart)": ("openai", "gpt-4o"),
-    "Demo Mode — bina API key": ("demo", "demo"),
+    "Demo Mode — no API key": ("demo", "demo"),
 }
 
 SUGGESTIONS = [
-    "Python me list aur tuple ka farak samjhao",
-    "Machine Learning kya hai, simple bhasha me",
-    "Ek chhota sa motivational quote do",
-    "SQL me JOIN ka example do",
+    "Explain the difference between list and tuple in Python",
+    "What is Machine Learning, in simple words?",
+    "Give me a short motivational quote",
+    "Give an example of JOIN in SQL",
 ]
 
 if "messages" not in st.session_state:
@@ -111,14 +111,14 @@ if "pending" not in st.session_state:
 # ---------------- Sidebar ----------------
 with st.sidebar:
     st.markdown("### 🤖 AI Chatbot")
-    st.caption("LLM APIs se bana · Sujen Purty")
+    st.caption("Built with LLM APIs · Sujen Purty")
 
     model_label = st.selectbox("Model", list(MODELS.keys()))
     provider, model_name = MODELS[model_label]
 
     env_key_name = {"openai": "OPENAI_API_KEY", "groq": "GROQ_API_KEY"}.get(provider, "")
     env_key = os.getenv(env_key_name, "") if env_key_name else ""
-    # Streamlit Cloud secrets bhi check karo
+    # Also check Streamlit Cloud secrets
     if not env_key and env_key_name:
         try:
             env_key = st.secrets.get(env_key_name, "")
@@ -129,23 +129,23 @@ with st.sidebar:
     if provider != "demo":
         api_key = st.text_input(
             f"{provider.title()} API Key", value=env_key, type="password",
-            help="Key kahin save nahi hoti. Groq free key: console.groq.com",
+            help="Your key is never saved. Free Groq key: console.groq.com",
         )
         if env_key:
-            st.success("Key mil gayi ✅")
+            st.success("API key found ✅")
         elif not api_key:
-            st.warning("Key daalo ya Demo Mode chuno.")
+            st.warning("Enter a key or choose Demo Mode.")
 
     temperature = st.slider("Creativity (temperature)", 0.0, 1.0, 0.7, 0.1)
     system_prompt = st.text_area(
         "System Prompt",
         value="You are a helpful AI assistant. Answer clearly and simply. "
-              "If the user writes in Hinglish, reply in Hinglish.",
+              "Answer in the same language as the user.",
         height=80,
     )
 
     st.divider()
-    if st.button("🗑️ Nayi Chat", use_container_width=True):
+    if st.button("🗑️ New Chat", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
 
@@ -155,13 +155,13 @@ with st.sidebar:
             for m in st.session_state.messages
         )
         st.download_button(
-            "⬇️ Chat Download", chat_text,
+            "⬇️ Download Chat", chat_text,
             file_name=f"chat-{datetime.now():%Y%m%d-%H%M}.txt",
             mime="text/plain", use_container_width=True,
         )
 
     st.caption(f"Messages: {len(st.session_state.messages)}")
-    st.caption("Groq free key → console.groq.com")
+    st.caption("Free Groq key → console.groq.com")
 
 # ---------------- Header ----------------
 st.markdown(
@@ -169,7 +169,7 @@ st.markdown(
     <div class="hero">
       <div class="logo">🤖</div>
       <h1>AI Chatbot</h1>
-      <p>Kuch bhi pucho — jawab streaming me milega</p>
+      <p>Ask anything — answers stream in real time</p>
       <span class="badge">LLM APIs · by Sujen Purty</span>
     </div>
     """,
@@ -177,11 +177,11 @@ st.markdown(
 )
 
 if provider == "demo":
-    st.info("🟡 **Demo Mode** — mock jawab hai. Real AI ke liye sidebar me Groq model chuno.")
+    st.info("🟡 **Demo Mode** — this is a mock response. Choose a Groq model in the sidebar for real AI.")
 elif not api_key:
-    st.warning("⚠️ Sidebar me API key daalo, warna jawab nahi aayega.")
+    st.warning("⚠️ Enter your API key in the sidebar to get responses.")
 
-# ---------------- Suggestions (sirf khaali chat par) ----------------
+# ---------------- Suggestions (only on empty chat) ----------------
 if not st.session_state.messages:
     cols = st.columns(2)
     for i, s in enumerate(SUGGESTIONS):
@@ -196,9 +196,9 @@ for msg in st.session_state.messages:
 
 def demo_stream(user_text: str):
     reply = (
-        f"**[Demo Mode]** Tumne kaha: “{user_text}”\n\n"
-        "Ye mock jawab hai UI test ke liye. Real jawab ke liye sidebar me "
-        "Groq model select karo aur free API key daalo (console.groq.com)."
+        f"**[Demo Mode]** You said: “{user_text}”\n\n"
+        "This is a mock response for UI testing. For real answers, select a "
+        "Groq model in the sidebar and enter a free API key (console.groq.com)."
     )
     for word in reply.split(" "):
         yield word + " "
@@ -221,15 +221,15 @@ def llm_stream(provider_: str, model: str, key: str, messages: list, temp: float
 def friendly_error(e: Exception) -> str:
     msg = str(e)
     if "401" in msg or "Invalid API Key" in msg:
-        return "❌ API key galat hai. Sidebar me sahi key daalo, ya Groq par nayi key banao."
+        return "❌ Invalid API key. Enter the correct key in the sidebar, or create a new one on Groq."
     if "404" in msg or "does not exist" in msg:
-        return "❌ Ye model is account par available nahi hai. Dusra model select karo."
+        return "❌ This model is not available on this account. Please select another model."
     if "429" in msg or "rate" in msg.lower():
-        return "⏳ Rate limit ho gaya. Thodi der baad phir try karo."
-    return f"❌ Error aaya: `{msg}`\n\nKey, internet aur quota check karo."
+        return "⏳ Rate limit reached. Please try again in a little while."
+    return f"❌ Error: `{msg}`\n\nPlease check your key, internet connection, and quota."
 
 
-prompt = st.chat_input("Apna sawaal likho...") or st.session_state.pop("pending", None)
+prompt = st.chat_input("Type your question...") or st.session_state.pop("pending", None)
 
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -241,19 +241,19 @@ if prompt:
             if provider == "demo":
                 answer = st.write_stream(demo_stream(prompt))
             elif not api_key:
-                answer = "⚠️ Pehle sidebar me API key daalo, ya Demo Mode select karo."
+                answer = "⚠️ Please enter your API key in the sidebar first, or select Demo Mode."
                 st.markdown(answer)
             else:
                 api_messages = [{"role": "system", "content": system_prompt}] + [
                     {"role": m["role"], "content": m["content"]}
                     for m in st.session_state.messages
                 ]
-                with st.spinner("Soch raha hai..."):
+                with st.spinner("Thinking..."):
                     answer = st.write_stream(
                         llm_stream(provider, model_name, api_key, api_messages, temperature)
                     )
                 if not answer:
-                    answer = "Koi jawab nahi aaya, phir se try karo."
+                    answer = "No response received. Please try again."
                     st.markdown(answer)
         except Exception as e:
             answer = friendly_error(e)
