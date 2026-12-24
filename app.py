@@ -20,8 +20,8 @@ st.set_page_config(page_title="AI Chatbot — LLM APIs", page_icon="🤖", layou
 MODELS = {
     "OpenAI — gpt-4o-mini (sasta, fast)": ("openai", "gpt-4o-mini"),
     "OpenAI — gpt-4o (smart)": ("openai", "gpt-4o"),
-    "Groq — llama-3.3-70b (fast, free tier)": ("groq", "llama-3.3-70b-versatile"),
-    "Groq — llama-3.1-8b (sabse fast)": ("groq", "llama-3.1-8b-instant"),
+    "Groq — GPT-OSS 120B (fast, free tier)": ("groq", "openai/gpt-oss-120b"),
+    "Groq — GPT-OSS 20B (sabse fast)": ("groq", "openai/gpt-oss-20b"),
     "Demo Mode — bina API key (mock jawab)": ("demo", "demo"),
 }
 
