@@ -1,63 +1,48 @@
-# 🤖 AI Chatbot using LLM APIs
+# AI Chatbot using LLM APIs
 
-Streamlit se bana simple AI chatbot. OpenAI aur Groq dono ke models chalte hain,
-jawab **streaming** me aata hai (typewriter jaisa), aur bina API key ke
-**Demo Mode** me mock jawab se UI test kar sakte ho.
+A polished AI chatbot built with Streamlit and LLM APIs. It supports Groq and OpenAI models with streaming responses, chat history, and a clearly labelled Demo Mode that works without an API key.
+
+**Live app:** https://ai-chatbot-using-llm-apis.streamlit.app/
 
 **By:** Sujen Purty — Integrated M.Sc. Quantitative Economics & Data Science, BIT Mesra
 
 ## Features
 
-- 💬 Chat UI (Streamlit `st.chat_message` + `st.chat_input`)
-- 🎛️ Model select — OpenAI `gpt-4o-mini` / `gpt-4o`, Groq `openai/gpt-oss-120b` / `openai/gpt-oss-20b`
-- 🔑 API key sidebar me paste karo **ya** `.env` file me rakho (key kahin save nahi hoti)
-- ⚡ Streaming jawab
-- 🧠 Chat history — pura conversation model ko context me jata hai
-- 🗑️ Chat Clear button
-- 🌡️ Temperature slider + System Prompt edit
-- 🟡 Demo Mode — bina key ke mock jawab, clearly labelled
-
-## Kaise Chalaye (Run Steps)
-
-```bash
-# 1. Folder me jao
-cd ai-chatbot-llm
-
-# 2. Packages install karo (sirf pehli baar)
-pip install -r requirements.txt
-
-# 3. (Optional) API key .env me rakho
-cp .env.example .env
-# .env kholo aur apni key daalo
-
-# 4. App chalao
-streamlit run app.py
-```
-
-Browser me `http://localhost:8501` khul jayega. Bas sawaal likho aur Enter dabao.
-
-## API Key Kahan Se Milegi?
-
-| Provider | Website | Note |
-|---|---|---|
-| Groq | console.groq.com | Free tier milta hai, shuruaat ke liye best |
-| OpenAI | platform.openai.com | Paid, chhota balance add karna padta hai |
-
-Key kabhi GitHub par mat daalo — `.env` file `.gitignore` me already hai.
+- Premium dark, mobile-friendly chat interface
+- Suggestion chips for quick questions
+- Model selection: Groq GPT-OSS 120B / 20B, OpenAI GPT-4o-mini / GPT-4o
+- Streaming responses with full conversation context
+- API key via sidebar, `.env`, or Streamlit Cloud secrets
+- Temperature control and editable system prompt
+- New chat and chat download (.txt)
+- Friendly error messages for invalid keys, unavailable models, and rate limits
+- Demo Mode with mock responses when no API key is available
 
 ## Tech Stack
 
-Python · Streamlit · OpenAI SDK (Groq bhi isi SDK se, OpenAI-compatible API) · python-dotenv
+Python, Streamlit, OpenAI-compatible SDK, Groq API, OpenAI API
 
-## Kaise Kaam Karta Hai
+## Run Locally
 
-1. User sawaal likhta hai → `st.session_state.messages` me save hota hai
-2. System prompt + puri history model ko bheji jati hai
-3. Model ka jawab chunk-by-chunk stream hota hai (`st.write_stream`)
-4. Galat key / network error aaye to saaf error message dikhta hai
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-## Naya Proper App UI
-Premium dark theme, mobile-friendly compact layout, suggestion chips,
-chat download (.txt), friendly error messages (galat key / model / rate limit),
-Streamlit Cloud secrets support (`GROQ_API_KEY`).
-Live: https://ai-chatbot-using-llm-apis.streamlit.app/
+Open http://localhost:8501 in your browser.
+
+## API Key
+
+Create a free Groq API key at https://console.groq.com and paste it in the sidebar, or create a `.env` file:
+
+```bash
+GROQ_API_KEY=your_key_here
+```
+
+Never commit your real API key to GitHub.
+
+## Project Structure
+
+- `app.py` — Streamlit chatbot application
+- `requirements.txt` — Python dependencies
+- `.env.example` — example environment file
